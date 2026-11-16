@@ -22,7 +22,6 @@ public class Ingresso {
     @Column(name = "data_ingresso")
     private LocalDate dataIngresso;
 
-    // ARRIVATO, ACCETTATO, IN_LAVORAZIONE, PRONTO, RITIRATO
     private String stato = "ARRIVATO";
 
     @Column(name = "data_inizio_lavorazione")
