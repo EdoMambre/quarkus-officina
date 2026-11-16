@@ -1,4 +1,4 @@
-package it.officina;
+package it.officina.persistence.entity;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Entity;
