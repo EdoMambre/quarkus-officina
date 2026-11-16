@@ -1,20 +1,21 @@
 package it.officina.persistence.entity;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
-public class Proprietario extends PanacheEntityBase {
+@Table(name = "proprietario")
+@Getter
+@Setter
+public class Proprietario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    public Long id;
+    private Long id;
 
-    public String nome;
-    public String cognome;
-    public String telefono;
-    public String email;
+    private String nome;
+    private String cognome;
+    private String telefono;
+    private String email;
 }
