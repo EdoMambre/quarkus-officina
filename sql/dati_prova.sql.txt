@@ -1,0 +1,3 @@
+INSERT INTO proprietario (nome, cognome, telefono) VALUES ('Mario', 'Rossi', '3331234567');
+INSERT INTO veicolo (targa, marca, modello, proprietario_id) VALUES ('AB123CD', 'Fiat', 'Panda', 1);
+INSERT INTO ingresso (veicolo_id, data_ingresso) VALUES (1, CURRENT_DATE);
