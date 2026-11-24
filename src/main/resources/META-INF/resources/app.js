@@ -3,9 +3,9 @@ const STATI = ["ARRIVATO", "ACCETTATO", "IN_LAVORAZIONE", "PRONTO", "RITIRATO"];
 // ---------- FUNZIONI DI SUPPORTO ----------
 
 // mostra un messaggio verde (ok) o rosso (errore) in alto
-function mostraMessaggio(testo, errore) {
+function mostraMessaggio(testoMessaggio, errore) {
     const p = document.getElementById("messaggio");
-    p.textContent = testo;
+    p.textContent = testoMessaggio;
     if (errore) {
         p.className = "errore";
     } else {
@@ -24,15 +24,20 @@ function testo(valore) {
         .replace(/>/g, "&gt;");
 }
 
-// crea il menu a tendina per cambiare lo stato
+// IN_LAVORAZIONE -> "IN LAVORAZIONE" (solo per la visualizzazione)
+function nomeStato(stato) {
+    return stato.replace("_", " ");
+}
+
+// crea il menu a tendina colorato per cambiare lo stato
 function menuStato(ingresso) {
-    let html = '<select onchange="cambiaStato(' + ingresso.id + ', this.value)">';
+    let html = '<select class="stato stato-' + ingresso.stato + '" onchange="cambiaStato(' + ingresso.id + ', this.value)">';
     for (const stato of STATI) {
         let selezionato = "";
         if (stato === ingresso.stato) {
             selezionato = " selected";
         }
-        html += '<option value="' + stato + '"' + selezionato + ">" + stato + "</option>";
+        html += '<option value="' + stato + '"' + selezionato + ">" + nomeStato(stato) + "</option>";
     }
     html += "</select>";
     return html;
@@ -40,7 +45,7 @@ function menuStato(ingresso) {
 
 // riempie una tabella con l'elenco degli ingressi
 // modificabile = true  -> lo stato ha il menu a tendina
-// modificabile = false -> lo stato è solo testo
+// modificabile = false -> lo stato è una pillola colorata, non modificabile
 function disegnaTabella(idTabella, ingressi, modificabile) {
     const corpo = document.querySelector("#" + idTabella + " tbody");
     corpo.innerHTML = "";
@@ -58,7 +63,8 @@ function disegnaTabella(idTabella, ingressi, modificabile) {
         if (modificabile) {
             colonnaStato = menuStato(ingresso);
         } else {
-            colonnaStato = testo(ingresso.stato);
+            colonnaStato = '<span class="stato stato-' + ingresso.stato + '">'
+                + nomeStato(ingresso.stato) + "</span>";
         }
 
         corpo.innerHTML +=
@@ -166,7 +172,7 @@ async function cercaStorico() {
     disegnaTabella("tabellaStorico", ingressi, false);
 }
 
-// ---------- AVVIO ----------
+//  AVVIO
 
 // quando la pagina si apre, carico subito i veicoli presenti
 caricaPresenti();
