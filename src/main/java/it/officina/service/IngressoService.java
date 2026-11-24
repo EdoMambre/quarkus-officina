@@ -11,6 +11,7 @@ import it.officina.service.model.Result;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
+import java.util.List;
 
 @ApplicationScoped
 public class IngressoService {
@@ -29,6 +30,8 @@ public class IngressoService {
         this.proprietarioRepository = proprietarioRepository;
     }
 
+    // NUOVO VEICOLO
+
     @Transactional
     public Result registraArrivo(NuovoVeicoloRequest richiesta) {
         if (richiesta.getTarga() == null || richiesta.getTarga().isBlank()) {
@@ -43,7 +46,7 @@ public class IngressoService {
         Veicolo veicolo = veicoloRepository.findByTarga(targa).orElse(null);
 
         if (veicolo == null) {
-            // veicolo mai visto: creo proprietario e veicolo
+            // veicolo mai visto: crea con proprietario
             Proprietario proprietario = new Proprietario();
             proprietario.setNome(richiesta.getNome());
             proprietario.setCognome(richiesta.getCognome());
@@ -61,7 +64,7 @@ public class IngressoService {
             return Result.error("Il veicolo è già presente in officina");
         }
 
-        // in ogni caso nasce un nuovo ingresso con stato ARRIVATO
+        // ingresso automatico con ARRIVATO
         Ingresso ingresso = new Ingresso();
         ingresso.setVeicolo(veicolo);
         ingresso.setDataIngresso(LocalDate.now());
@@ -69,5 +72,58 @@ public class IngressoService {
         ingressoRepository.persist(ingresso);
 
         return Result.success();
+    }
+
+    // MODIFICA STATO
+
+    @Transactional
+    public Result cambiaStato(Long ingressoId, String nuovoStato) {
+        List<String> statiValidi = List.of("ARRIVATO", "ACCETTATO", "IN_LAVORAZIONE", "PRONTO", "RITIRATO");
+
+        if (nuovoStato == null || !statiValidi.contains(nuovoStato.trim().toUpperCase())) {
+            return Result.error("Stato non valido");
+        }
+        nuovoStato = nuovoStato.trim().toUpperCase();
+
+        Ingresso ingresso = ingressoRepository.findById(ingressoId);
+        if (ingresso == null) {
+            return Result.error("Ingresso non trovato");
+        }
+        if (ingresso.getStato().equals("RITIRATO")) {
+            return Result.error("Il veicolo è già stato ritirato");
+        }
+
+        ingresso.setStato(nuovoStato);
+
+        // aggiorna date in base alla modifica dello stato
+        LocalDate oggi = LocalDate.now();
+        if (nuovoStato.equals("IN_LAVORAZIONE")) {
+            ingresso.setDataInizioLavorazione(oggi);
+        }
+        if (nuovoStato.equals("PRONTO")) {
+            ingresso.setDataFineLavorazione(oggi);
+        }
+        if (nuovoStato.equals("RITIRATO")) {
+            ingresso.setDataRitiro(oggi);
+        }
+
+        return Result.success();
+    }
+
+    // CONSULTAZIONI
+
+    // veicoli in officina ora
+    public List<Ingresso> presentiOggi() {
+        return ingressoRepository.findPresenti();
+    }
+
+    // veicoli in officina una data specifica
+    public List<Ingresso> presentiAlGiorno(LocalDate giorno) {
+        return ingressoRepository.findPresentiAlGiorno(giorno);
+    }
+
+    // tutti gli ingressi di un veicolo, ordine dal più recente
+    public List<Ingresso> storico(String targa) {
+        return ingressoRepository.findStorico(targa.trim().toUpperCase());
     }
 }
