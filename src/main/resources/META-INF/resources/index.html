@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione officina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Gestione officina</h1>
+</header>
+
+<main>
+
+    <p id="messaggio"></p>
+
+    <!-- REGISTRAZIONE NUOVO VEICOLO -->
+    <section>
+        <h2>Nuovo veicolo</h2>
+        <form id="formVeicolo">
+            <div class="griglia">
+                <label>Targa
+                    <input type="text" id="targa" required>
+                </label>
+                <label>Marca
+                    <input type="text" id="marca">
+                </label>
+                <label>Modello
+                    <input type="text" id="modello">
+                </label>
+                <label>Nome proprietario
+                    <input type="text" id="nome" required>
+                </label>
+                <label>Cognome proprietario
+                    <input type="text" id="cognome" required>
+                </label>
+                <label>Telefono
+                    <input type="text" id="telefono">
+                </label>
+                <label>Email
+                    <input type="text" id="email">
+                </label>
+            </div>
+            <button type="submit">Registra veicolo</button>
+        </form>
+    </section>
+
+    <!-- VEICOLI PRESENTI -->
+    <section>
+        <h2>Veicoli in officina</h2>
+        <div class="barra">
+            <label>Giorno (vuoto = oggi)
+                <input type="date" id="dataPresenti">
+            </label>
+            <button onclick="caricaPresenti()">Mostra</button>
+            <button onclick="mostraOggi()">Oggi</button>
+            <a class="pulsante" href="/veicoli/presenti/excel">Scarica Excel di oggi</a>
+        </div>
+        <div class="tabella">
+            <table id="tabellaPresenti">
+                <thead>
+                <tr>
+                    <th>Targa</th>
+                    <th>Veicolo</th>
+                    <th>Proprietario</th>
+                    <th>Telefono</th>
+                    <th>Ingresso</th>
+                    <th>Stato</th>
+                    <th>Inizio lavorazione</th>
+                    <th>Fine lavorazione</th>
+                    <th>Ritiro</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- STORICO DI UN VEICOLO -->
+    <section>
+        <h2>Storico di un veicolo</h2>
+        <div class="barra">
+            <label>Targa
+                <input type="text" id="targaStorico">
+            </label>
+            <button onclick="cercaStorico()">Cerca</button>
+        </div>
+        <div class="tabella">
+            <table id="tabellaStorico">
+                <thead>
+                <tr>
+                    <th>Targa</th>
+                    <th>Veicolo</th>
+                    <th>Proprietario</th>
+                    <th>Telefono</th>
+                    <th>Ingresso</th>
+                    <th>Stato</th>
+                    <th>Inizio lavorazione</th>
+                    <th>Fine lavorazione</th>
+                    <th>Ritiro</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
