@@ -1,4 +1,4 @@
-Gestione officina
+# Gestione officina
 
 Questo progetto è un'API REST fatta con Quarkus per tenere traccia dei veicoli che entrano in un'officina. C'è anche una pagina web semplice per usarla senza dover scrivere richieste a mano.
 
@@ -110,6 +110,5 @@ Su http://localhost:8080 si può:
 - cercare lo storico di una targa
 - scaricare l'Excel dei veicoli presenti oggi
 
-## Una nota
-
-La password del database che trovi in `application.properties` è quella che uso sul mio computer per l'esercitazione. Se provi il progetto, cambiala con la tua.
+## DA NOTARE
+L'application.properties è da compilare con i propri dati personali
